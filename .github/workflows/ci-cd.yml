@@ -1,0 +1,52 @@
+name: ShopSphere CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    name: Continuous Integration (Validate & Test)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python build and syntax
+        run: python -m compileall src tests
+
+      - name: Run automated unit tests
+        run: python -m unittest discover -v
+
+  cd:
+    name: Continuous Delivery (Package & Publish Artifact)
+    needs: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout validated code
+        uses: actions/checkout@v4
+
+      - name: Package release-ready application
+        run: |
+          mkdir -p release_package
+          cp -r src release_package/
+          cp README.md release_package/
+          ls -la release_package
+
+      - name: Publish downloadable application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopsphere-shipping-calculator
+          path: release_package/
+          if-no-files-found: error
