@@ -13,5 +13,7 @@ A lightweight Python CLI application representing ShopSphere's parcel shipping f
 
 ## How to Run
 Run the calculator:
-```bash
 python src/calculate.py
+
+Run automated tests:
+python -m unittest discover -v

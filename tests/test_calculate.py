@@ -3,6 +3,10 @@ from src.calculate import validate_weight, calculate_shipping_fee
 
 
 class TestShippingCalculator(unittest.TestCase):
+    def test_large_weight_fee(self):
+        base, add, total = calculate_shipping_fee(10)
+        self.assertEqual((base, add, total), (5, 18, 23))
+
     def test_minimum_weight_fee(self):
         base, add, total = calculate_shipping_fee(1)
         self.assertEqual((base, add, total), (5, 0, 5))

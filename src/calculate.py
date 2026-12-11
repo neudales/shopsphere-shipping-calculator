@@ -48,7 +48,8 @@ def main():
 
     base_fee, additional_fee, total_fee = calculate_shipping_fee(weight)
 
-    print(f"\nDestination: {DESTINATION}")
+    print("\nStatus: Ready for Dispatch to HQ")
+    print(f"Destination: {DESTINATION}")
     print(f"Parcel Weight: {weight} KG")
     print(f"Base Cost: RM {base_fee}")
     print(f"Additional Cost: RM {additional_fee}")
