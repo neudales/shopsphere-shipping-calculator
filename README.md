@@ -8,8 +8,8 @@ A lightweight Python CLI application representing ShopSphere's parcel shipping f
 - **Shipping Rate:** RM 5 base fee for the first 1 kg + RM 2 for each additional kg
 
 ## Project Structure
-- `src/calculate.py` — Core validation, shipping fee calculation, and CLI prompt
-- `tests/test_calculate.py` — Automated unit tests (`unittest`)
+- `src/calculate.py` - Core validation, shipping fee calculation, and CLI prompt
+- `tests/test_calculate.py` - Automated unit tests (`unittest`)
 
 ## How to Run
 Run the calculator:
